@@ -1,0 +1,75 @@
+﻿@model IEnumerable<AdoptMe.Data.Models.AdoptionRequest>
+
+@{
+    ViewData["Title"] = "Gestionare Cereri Adopție";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>@(User.IsInRole("Admin") ? "Toate Cererile de Adopție" : "Cererile Mele")</h1>
+        @if (!User.IsInRole("Admin"))
+        {
+            <p>
+                <a asp-controller="Animals" asp-action="Index" class="btn btn-primary">Adoptă un animal nou</a>
+            </p>
+        }
+    </div>
+
+    <table class="table table-hover shadow-sm align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Animal (Rasă)</th>
+                <th>Utilizator</th>
+                <th>Data Solicitării</th>
+                <th>Status</th>
+                <th class="text-center">Acțiuni Admin</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        <strong>@item.Animal.Name</strong> (@item.Animal.Breed)
+                    </td>
+                    <td>
+                        @item.Adopter.Email
+                    </td>
+                    <td>
+                        @item.Date.ToString("dd/MM/yyyy")
+                    </td>
+                    <td>
+                        @if (item.Status == "Aprobată")
+                        {
+                            <span class="badge bg-success text-white">Aprobată</span>
+                        }
+                        else if (item.Status == "Respinsă")
+                        {
+                            <span class="badge bg-danger text-white">Respinsă</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">În așteptare (Pending)</span>
+                        }
+                    </td>
+                    <td class="text-center">
+                        <div class="btn-group" role="group">
+                            @if (User.IsInRole("Admin") && item.Status == "Pending")
+                            {
+                                <a asp-action="Approve" asp-route-id="@item.Id" class="btn btn-sm btn-success">Acceptă</a>
+                                <a asp-action="Reject" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Refuză</a>
+                            }
+
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info text-white">Detalii</a>
+
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger" onclick="return confirm('Sigur doriți să ștergeți cererea?')">Șterge</a>
+                            }
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

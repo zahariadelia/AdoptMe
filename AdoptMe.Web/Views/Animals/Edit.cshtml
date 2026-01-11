@@ -1,0 +1,90 @@
+﻿@model AdoptMe.Data.Models.Animal
+
+@{
+    ViewData["Title"] = "Editare Animal";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-warning text-dark">
+            <h2 class="mb-0">Editare date: @Model.Name</h2>
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="ImagePath" />
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label asp-for="Name" class="control-label font-weight-bold">Nume</label>
+                            <input asp-for="Name" class="form-control" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Species" class="control-label font-weight-bold">Specie</label>
+                            <input asp-for="Species" class="form-control" />
+                            <span asp-validation-for="Species" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Breed" class="control-label font-weight-bold">Rasă</label>
+                            <input asp-for="Breed" class="form-control" />
+                            <span asp-validation-for="Breed" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label asp-for="Age" class="control-label font-weight-bold">Vârstă</label>
+                            <input asp-for="Age" class="form-control" />
+                            <span asp-validation-for="Age" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Status" class="control-label font-weight-bold">Status</label>
+                            <input asp-for="Status" class="form-control" />
+                            <span asp-validation-for="Status" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="ShelterId" class="control-label font-weight-bold">Adăpost</label>
+                            <select asp-for="ShelterId" class="form-control" asp-items="ViewBag.ShelterList">
+                                <option value="">-- Selectează Adăpostul --</option>
+                            </select>
+                            <span asp-validation-for="ShelterId" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Description" class="control-label font-weight-bold">Descriere</label>
+                    <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="control-label font-weight-bold">Schimbă Imaginea (Opțional)</label>
+                    <input type="file" name="imageFile" class="form-control" />
+                    @if (!string.IsNullOrEmpty(Model.ImagePath))
+                    {
+                        <small class="text-muted">Imagine curentă: @Model.ImagePath</small>
+                    }
+                </div>
+
+                <div class="form-group mt-4">
+                    <button type="submit" class="btn btn-primary px-4">Salvează Modificările</button>
+                    <a asp-action="Index" class="btn btn-secondary px-4">Renunță</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

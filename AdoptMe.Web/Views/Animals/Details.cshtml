@@ -1,0 +1,91 @@
+﻿@model AdoptMe.Data.Models.Animal
+
+@{
+    ViewData["Title"] = "Detalii Animal";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h2 class="mb-0">Detalii pentru @Model.Name</h2>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4 text-center">
+                    @if (!string.IsNullOrEmpty(Model.ImagePath))
+                    {
+                        <img src="@Model.ImagePath" alt="Imagine @Model.Name" class="img-fluid rounded shadow-sm" style="max-height: 300px;" />
+                    }
+                    else
+                    {
+                        <div class="bg-light d-flex align-items-center justify-content-center rounded" style="height: 200px;">
+                            <span class="text-muted">Fără imagine disponibilă</span>
+                        </div>
+                    }
+
+                    <div class="mt-3">
+                        <span class="badge @(Model.Status == "Disponibil" ? "bg-success" : "bg-secondary") fs-5">
+                            Status: @Model.Status
+                        </span>
+                    </div>
+                </div>
+
+                <div class="col-md-8">
+                    <dl class="row">
+                        <dt class="col-sm-4">Nume</dt>
+                        <dd class="col-sm-8">@Model.Name</dd>
+
+                        <dt class="col-sm-4">Specie</dt>
+                        <dd class="col-sm-8">@Model.Species</dd>
+
+                        <dt class="col-sm-4">Rasă</dt>
+                        <dd class="col-sm-8">@Model.Breed</dd>
+
+                        <dt class="col-sm-4">Vârstă</dt>
+                        <dd class="col-sm-8">@Model.Age ani</dd>
+
+                        <dt class="col-sm-4">Adăpost</dt>
+                        <dd class="col-sm-8">
+                            @(Model.Shelter != null ? Model.Shelter.Name : "Nespecificat")
+                        </dd>
+
+                        <dt class="col-sm-4">Descriere</dt>
+                        <dd class="col-sm-8">
+                            <p class="text-justify">@Model.Description</p>
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+
+            <hr />
+
+            <div class="mt-4 d-flex gap-2">
+                @if (User.Identity.IsAuthenticated)
+                {
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <div class="alert alert-info w-100">
+                            <strong>Cont Administrator:</strong> Puteți edita acest animal folosind butonul de mai jos, dar nu puteți trimite cereri de adopție către propria bază de date.
+                        </div>
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Editare Date</a>
+                    }
+                    else
+                    {
+                        <a asp-controller="AdoptionRequests" asp-action="Create" asp-route-animalId="@Model.Id" class="btn btn-success btn-lg px-5 shadow">
+                            Adoptă-mă! (Trimite Cerere)
+                        </a>
+                    }
+                }
+                else
+                {
+                    <div class="alert alert-warning w-100">
+                        Trebuie să fii <a asp-area="Identity" asp-page="/Account/Login">logat</a> pentru a putea trimite o cerere de adopție pentru @Model.Name.
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="card-footer bg-light">
+            <a asp-action="Index" class="btn btn-secondary">Înapoi la listă</a>
+        </div>
+    </div>
+</div>

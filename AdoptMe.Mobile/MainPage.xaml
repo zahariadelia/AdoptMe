@@ -1,0 +1,25 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AdoptMe.Mobile.MainPage" BackgroundColor="White">
+    <Grid RowDefinitions="Auto, *">
+        <BoxView Grid.Row="0" Color="#2575fc" HeightRequest="80" />
+        <Label Grid.Row="0" Text="🐾 AdoptMe" TextColor="White" FontSize="28" FontAttributes="Bold" VerticalOptions="Center" HorizontalOptions="Center" />
+
+        <RefreshView Grid.Row="1" x:Name="refreshView" Refreshing="OnRefreshRequested">
+            <CollectionView x:Name="AnimalsListView" Margin="10">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="0,5" Padding="15" CornerRadius="10" HasShadow="True">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="{Binding Name}" FontSize="22" FontAttributes="Bold" TextColor="Black" />
+                                <Label Text="{Binding Species}" FontSize="14" TextColor="#2575fc" FontAttributes="Italic" />
+                                <Label Text="{Binding Breed}" FontSize="16" TextColor="Gray" />
+                                <Label Text="{Binding ShelterName}" FontSize="12" TextColor="DarkGray" Margin="0,5,0,0" />
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

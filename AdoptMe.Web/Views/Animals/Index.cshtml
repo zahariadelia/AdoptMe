@@ -1,0 +1,74 @@
+﻿@model IEnumerable<AdoptMe.Data.Models.Animal>
+
+@{
+    ViewData["Title"] = "Animale disponibile";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Animale disponibile pentru adopție</h1>
+
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-action="Create" class="btn btn-success shadow-sm">
+                <i class="bi bi-plus-circle"></i> Adaugă animal nou
+            </a>
+        }
+    </div>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            Nu există animale înregistrate momentan în baza de date.
+        </div>
+    }
+    else
+    {
+        <table class="table table-hover shadow-sm align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Imagine</th>
+                    <th>@Html.DisplayNameFor(model => model.Name)</th>
+                    <th>Specie</th>
+                    <th>@Html.DisplayNameFor(model => model.Age)</th>
+                    <th>Adăpost</th>
+                    <th class="text-center">Acțiuni</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @if (!string.IsNullOrEmpty(item.ImagePath))
+                            {
+                                <img src="@item.ImagePath" alt="Poză @item.Name" width="80" class="img-thumbnail rounded" />
+                            }
+                            else
+                            {
+                                <span class="text-muted small">Fără imagine</span>
+                            }
+                        </td>
+                        <td><strong>@item.Name</strong></td>
+                        <td>@item.Species</td>
+                        <td>@item.Age ani</td>
+                        <td>
+                            @(item.Shelter != null ? item.Shelter.Name : "Fără adăpost repartizat")
+                        </td>
+                        <td class="text-center">
+                            <div class="btn-group" role="group">
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Detalii</a>
+
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Editare</a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Ștergere</a>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="AdoptMe.Data/AdoptMe.Data.csproj" />
+  <Project Path="AdoptMe.Mobile/AdoptMe.Mobile.csproj" />
+  <Project Path="AdoptMe.Web/AdoptMe.Web.csproj" />
+</Solution>

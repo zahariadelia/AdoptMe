@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "Acasă";
+}
+
+<style>
+    .main-container {
+        background-color: #f8f9fa;
+        min-height: 80vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        border-radius: 20px;
+        border: 5px solid #007bff; 
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="main-container shadow-lg p-5">
+        <h1 class="display-1 fw-bold text-primary">ADOPT ME! 🐾</h1>
+        <p class="lead fs-2 mb-5">Proiect realizat pentru examen - Gestiune Adopții Animale</p>
+
+        <div class="d-grid gap-3 d-sm-flex justify-content-sm-center">
+            <a asp-controller="Animals" asp-action="Index" class="btn btn-primary btn-lg px-5 py-3 shadow">
+                VEZI LISTA ANIMALE
+            </a>
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-controller="AdoptionRequests" asp-action="Index" class="btn btn-warning btn-lg px-5 py-3 shadow">
+                    GESTIUNE CERERI
+                </a>
+            }
+        </div>
+
+        <div class="mt-5 row w-100">
+            <div class="col-md-4"><strong>Cerința 6:</strong> Bază de date SQL</div>
+            <div class="col-md-4"><strong>Cerința 10:</strong> Roluri Admin/User</div>
+            <div class="col-md-4"><strong>Cerința 5:</strong> Aplicație MAUI</div>
+        </div>
+    </div>
+</div>
